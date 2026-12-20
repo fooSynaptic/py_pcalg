@@ -28,6 +28,7 @@ import numpy as np
 import pandas as pd
 import argparse
 from collections import defaultdict
+from os.path import expanduser
 from typing import List, Tuple, Dict, Any, Optional
 
 # 配置日志
@@ -173,8 +174,8 @@ def main():
     
     # 设置默认路径
     if not args.f_text or not args.stop_text or not args.slic:
-        doc_path = '/Users/ajmd/Downloads/cnews/cnews.test.txt'
-        stopwords_path = '/Users/ajmd/data/stopwords/CNstopwords.txt'
+        doc_path = expanduser('~/Downloads/cnews/cnews.test.txt')
+        stopwords_path = expanduser('~/data/stopwords/CNstopwords.txt')
         slice_size = 500
     else:
         doc_path = args.f_text
